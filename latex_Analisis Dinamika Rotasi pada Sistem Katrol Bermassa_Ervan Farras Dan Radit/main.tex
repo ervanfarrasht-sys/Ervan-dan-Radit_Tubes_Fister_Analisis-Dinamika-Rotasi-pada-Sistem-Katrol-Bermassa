@@ -1,0 +1,533 @@
+
+\documentclass[conference,a4paper]{IEEEtran}
+
+% ==========================================
+% PACKAGES
+% ==========================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{cite}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{siunitx}
+\usepackage{float}
+\usepackage{url}
+\usepackage{hyperref}
+
+% ==========================================
+% JUDUL DAN IDENTITAS
+% ==========================================
+\title{
+ANALISIS DINAMIKA ROTASI PADA SISTEM KATROL BERMASSA DENGAN BEBAN MENGGANTUNG
+}
+
+\author{
+\IEEEauthorblockN{
+Radithya Naftali Migang 2042261132 ;
+Ervan Farras Hidayatullah 2042261121\\
+}
+\IEEEauthorblockA{
+Department of Instrumentation Engineering\\
+Faculty of Vocational Studies\\
+Institut Teknologi Sepuluh Nopember\\
+Surabaya, Indonesia\\
+Email: raditmigang1@gmail.com
+}
+}
+
+\begin{document}
+
+\maketitle
+
+% ==========================================
+% ABSTRACT
+% ==========================================
+
+\begin{abstract}
+Penelitian ini membahas analisis dinamika rotasi pada sistem
+katrol bermassa yang dihubungkan dengan beban menggantung.
+Tujuan penelitian ini adalah menganalisis pengaruh massa
+beban, massa katrol, dan jari-jari katrol terhadap karakteristik
+gerak sistem, khususnya percepatan linear dan percepatan sudut.
+Model matematis disusun berdasarkan Hukum II Newton dan
+persamaan dinamika rotasi dengan asumsi tali tidak bermassa,
+tidak elastis, serta tidak mengalami slip pada permukaan katrol.
+Katrol dimodelkan sebagai cakram pejal dengan momen inersia
+yang dihitung berdasarkan distribusi massanya. Selanjutnya,
+persamaan matematis digunakan untuk membangun model simulasi
+menggunakan MATLAB Simulink. Simulasi dilakukan dengan
+mengintegrasikan percepatan untuk memperoleh kecepatan dan
+perpindahan beban, serta kecepatan sudut dan posisi sudut katrol.
+Hasil perhitungan teoritis dan simulasi akan dibandingkan untuk
+mengevaluasi kesesuaian model matematis. Selain itu, variasi
+parameter sistem dianalisis untuk mengetahui pengaruhnya
+terhadap karakteristik gerak katrol dan beban.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Dinamika rotasi, katrol bermassa, momen inersia,
+percepatan sudut, MATLAB Simulink.
+\end{IEEEkeywords}
+
+% ==========================================
+% I. INTRODUCTION
+% ==========================================
+\section{PENDAHULUAN}
+
+\subsection{Latar Belakang}
+
+Dinamika rotasi merupakan cabang penting dalam mekanika klasik yang mengkaji gerak benda tegar terhadap suatu sumbu putar akibat pengaruh torsi. Berbeda dengan analisis gerak translasi murni yang mengasumsikan benda sebagai partikel titik, dinamika rotasi memperhitungkan distribusi massa benda melalui besaran momen inersia. Pemahaman mengenai hubungan antara torsi, momen inersia, dan percepatan sudut menjadi landasan utama dalam menganalisis berbagai sistem mekanis di bidang fisika maupun rekayasa.
+
+Salah satu penerapan fundamental dari dinamika rotasi adalah sistem katrol bermassa yang dihubungkan dengan beban menggantung. Dalam penyederhanaan konsep dasar, katrol sering diasumsikan licin dan tidak bermassa sehingga tegangan tali di kedua sisi dianggap sama. Namun, pada sistem fisik nyata, massa dan jari-jari katrol menghasilkan momen inersia yang menghambat percepatan putar, sehingga gerak translasi beban dan gerak rotasi katrol saling terkopel serta memengaruhi nilai percepatan sistem secara keseluruhan.
+
+Oleh karena itu, diperlukan kajian komprehensif yang mengintegrasikan penurunan model matematis secara teoritis, pengujian eksperimen, serta simulasi numerik menggunakan Simulink. Pendekatan gabungan ini penting untuk memvisualisasikan pengaruh parameter fisis sistem terhadap karakteristik geraknya sekaligus mengevaluasi tingkat kesesuaian antara prediksi teori dan hasil pengukuran nyata.
+
+\subsection{Rumusan Masalah}
+
+Penelitian ini berfokus pada beberapa
+permasalahan berikut:
+
+\begin{enumerate}
+    \item Bagaimana karakteristik gerak rotasi
+    pada sistem katrol bermassa?
+    \item Bagaimana pengaruh massa beban dan
+    momen inersia terhadap percepatan sistem?
+    \item Bagaimana hasil simulasi menggunakan
+    Python dibandingkan dengan teori?
+    \item Bagaimana tingkat ketidakpastian
+    pengukuran pada eksperimen?
+\end{enumerate}
+
+\subsection{Tujuan Penelitian}
+
+Penelitian bertujuan menganalisis sistem
+katrol bermassa melalui pemodelan matematis,
+eksperimen, pengolahan data Python, dan
+simulasi numerik.
+
+% ==========================================
+% II. THEORETICAL BACKGROUND
+% ==========================================
+\section{DASAR TEORI}
+
+\subsection{Dinamika Rotasi}
+
+Dinamika rotasi membahas gerak suatu benda
+terhadap sumbu putarnya. Hubungan antara torsi,
+momen inersia, dan percepatan sudut dinyatakan
+dengan persamaan:
+
+\begin{equation}
+\sum \tau = I\alpha
+\end{equation}
+
+dengan $\tau$ merupakan torsi (Nm), $I$ adalah
+momen inersia (kg.m$^2$), dan $\alpha$ merupakan
+percepatan sudut (rad/s$^2$).
+
+\subsection{Momen Inersia}
+
+Momen inersia merupakan ukuran kelembaman
+suatu benda terhadap gerak rotasi. Untuk katrol
+berbentuk cakram pejal dengan sumbu putar
+melalui pusatnya, momen inersia dinyatakan:
+
+\begin{equation}
+I = \frac{1}{2}MR^2
+\end{equation}
+
+dengan $M$ merupakan massa katrol (kg) dan
+$R$ adalah jari-jari katrol (m).
+
+\subsection{Persamaan Gerak Translasi}
+
+Pada sistem katrol dengan beban menggantung,
+gaya-gaya yang bekerja pada beban meliputi
+gaya gravitasi dan tegangan tali. Berdasarkan
+Hukum II Newton, persamaan gerak translasi
+dinyatakan:
+
+\begin{equation}
+mg-T=ma
+\end{equation}
+
+dengan $m$ merupakan massa beban (kg),
+$g$ adalah percepatan gravitasi (m/s$^2$),
+$T$ adalah tegangan tali (N), dan $a$
+merupakan percepatan linear (m/s$^2$).
+
+\subsection{Hubungan Gerak Translasi dan Rotasi}
+
+Pada sistem katrol, gerak linear beban
+berhubungan dengan gerak rotasi katrol.
+Dengan asumsi tali tidak mengalami slip
+pada permukaan katrol, hubungan keduanya
+dinyatakan:
+
+\begin{equation}
+a=\alpha R
+\end{equation}
+
+Torsi yang dihasilkan oleh tegangan tali
+pada katrol adalah:
+
+\begin{equation}
+TR=I\alpha
+\end{equation}
+
+Berdasarkan persamaan tersebut, percepatan
+linear sistem dapat diperoleh dengan:
+
+\begin{equation}
+a=\frac{mg}{m+\frac{I}{R^2}}
+\end{equation}
+
+Persamaan ini menunjukkan bahwa percepatan
+sistem dipengaruhi oleh massa beban dan
+momen inersia katrol.
+
+\subsection{Energi Mekanik}
+
+Pada sistem katrol, energi potensial gravitasi
+beban berubah menjadi energi kinetik translasi
+dan energi kinetik rotasi. Berdasarkan hukum
+kekekalan energi mekanik, hubungan tersebut
+dinyatakan:
+
+\begin{equation}
+mgh=\frac{1}{2}mv^2+
+\frac{1}{2}I\omega^2
+\end{equation}
+
+dengan $h$ merupakan perubahan ketinggian
+beban (m), $v$ adalah kecepatan linear (m/s),
+dan $\omega$ merupakan kecepatan sudut
+(rad/s).
+
+Hubungan antara kecepatan linear dan
+kecepatan sudut adalah:
+
+\begin{equation}
+v=\omega R
+\end{equation}
+
+% ==========================================
+% III. METHODOLOGY
+% ==========================================
+\section{METODOLOGI PENELITIAN}
+
+\subsection{Model Sistem}
+
+Penelitian ini menggunakan model sistem katrol bermassa
+yang dihubungkan dengan beban menggantung melalui tali.
+Ketika beban bergerak ke bawah akibat gaya gravitasi,
+tali memberikan torsi pada katrol sehingga katrol
+mengalami gerak rotasi.
+
+Model sistem menggunakan beberapa asumsi, yaitu tali
+tidak bermassa, tidak elastis, dan tidak mengalami slip
+terhadap permukaan katrol. Katrol dianggap berbentuk
+cakram pejal dengan sumbu putar tetap. Selain itu,
+pengaruh gesekan pada poros katrol dan hambatan udara
+diabaikan sehingga sistem dianalisis dalam kondisi ideal.
+
+\subsection{Parameter Penelitian}
+
+Parameter yang digunakan dalam pemodelan sistem
+ditampilkan pada Tabel I.
+
+\begin{table}[htbp]
+\caption{Parameter Penelitian}
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+Parameter & Simbol & Satuan \\
+\hline
+Massa beban & $m$ & kg \\
+Massa katrol & $M$ & kg \\
+Jari-jari katrol & $R$ & m \\
+Momen inersia & $I$ & kg.m$^2$ \\
+Gravitasi & $g$ & m/s$^2$ \\
+Waktu simulasi & $t$ & s \\
+\hline
+\end{tabular}
+\end{table}
+
+Parameter massa beban, massa katrol, jari-jari katrol,
+dan gravitasi digunakan sebagai masukan dalam model.
+Sementara itu, waktu simulasi digunakan untuk menentukan
+rentang pengamatan gerak sistem.
+
+\subsection{Pemodelan Matematis}
+
+Pemodelan matematis dilakukan dengan menggabungkan
+persamaan gerak translasi dan rotasi. Berdasarkan Hukum
+II Newton, persamaan gerak pada beban adalah:
+
+\begin{equation}
+mg-T=ma
+\end{equation}
+
+Torsi yang bekerja pada katrol dinyatakan dengan:
+
+\begin{equation}
+TR=I\alpha
+\end{equation}
+
+Karena tali tidak mengalami slip, hubungan percepatan
+linear dan percepatan sudut adalah:
+
+\begin{equation}
+a=\alpha R
+\end{equation}
+
+Dengan menggabungkan persamaan tersebut, diperoleh
+percepatan linear sistem:
+
+\begin{equation}
+a=\frac{mg}{m+\frac{I}{R^2}}
+\end{equation}
+
+Momen inersia katrol berbentuk cakram pejal dihitung
+menggunakan persamaan:
+
+\begin{equation}
+I=\frac{1}{2}MR^2
+\end{equation}
+
+Percepatan sudut katrol kemudian diperoleh melalui:
+
+\begin{equation}
+\alpha=\frac{a}{R}
+\end{equation}
+
+Persamaan tersebut menjadi dasar dalam membangun
+model simulasi dan menganalisis karakteristik gerak
+sistem katrol bermassa.
+
+\subsection{Perancangan Simulasi}
+
+Simulasi numerik dilakukan menggunakan MATLAB
+Simulink berdasarkan persamaan matematis yang telah
+diperoleh. Parameter sistem dimasukkan sebagai nilai
+masukan untuk menghitung percepatan linear dan
+percepatan sudut.
+
+Nilai percepatan linear diintegrasikan terhadap waktu
+untuk memperoleh kecepatan dan perpindahan beban.
+Sementara itu, percepatan sudut diintegrasikan untuk
+memperoleh kecepatan sudut dan posisi sudut katrol.
+Hasil simulasi ditampilkan dalam bentuk grafik terhadap
+waktu untuk mengamati karakteristik gerak sistem.
+
+    \begin{figure}[!t]
+    \centering
+    \includegraphics[width=\columnwidth]
+    {simulink diagram.png}
+    \caption{Diagram blok simulasi sistem katrol bermassa}
+    \label{fig:diagram_simulink}
+\end{figure}
+
+\subsection{Analisis Variasi Parameter}
+
+Analisis variasi parameter dilakukan dengan mengubah
+nilai massa beban, massa katrol, dan jari-jari katrol
+secara bertahap. Perubahan tersebut digunakan untuk
+mengetahui pengaruh setiap parameter terhadap nilai
+percepatan linear dan percepatan sudut sistem.
+
+Hasil dari setiap variasi kemudian dibandingkan untuk
+mengetahui hubungan antara parameter fisis dengan
+karakteristik gerak sistem katrol bermassa.
+
+% ==========================================
+% IV. RESULTS AND DISCUSSION
+```latex
+% ==========================================
+% IV. HASIL DAN PEMBAHASAN
+% ==========================================
+
+\section{HASIL DAN PEMBAHASAN}
+
+\subsection{Hasil Simulasi MATLAB Simulink}
+
+Simulasi sistem katrol bermassa dilakukan menggunakan
+MATLAB Simulink dengan waktu simulasi selama 5 detik.
+Parameter utama yang digunakan adalah massa beban
+sebesar 2 kg, massa katrol 4 kg, dan jari-jari
+katrol 0,2 m.
+
+Berdasarkan model matematis yang telah disusun,
+diperoleh percepatan linear sebesar 4,905 m/s$^2$
+dan percepatan sudut sebesar 24,525 rad/s$^2$.
+Hasil simulasi menghasilkan empat keluaran utama,
+yaitu kecepatan linear, perpindahan linear,
+kecepatan sudut, dan posisi sudut.
+
+\begin{figure*}[!t]
+    \centering
+
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{v(t).png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{grafik s(t).jpeg}
+    \end{minipage}
+
+    \vspace{0.3cm}
+
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{omega.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{theta.png}
+    \end{minipage}
+
+    \caption{Grafik hasil simulasi gerak translasi
+    dan rotasi pada sistem katrol bermassa.}
+    \label{fig:hasil_simulasi}
+\end{figure*}
+
+Gambar menunjukkan
+perpindahan beban yang meningkat secara kuadratik
+terhadap waktu. Pada akhir simulasi, perpindahan
+mencapai sekitar 61,3125 m.
+
+
+Pada simulasi memperlihatkan
+peningkatan kecepatan sudut katrol secara linear.
+Pada waktu 5 detik, kecepatan sudut mencapai
+sekitar 122,625 rad/s.
+
+
+
+Posisi sudut menunjukkan bahwa
+posisi sudut katrol meningkat secara kuadratik.
+Pada akhir simulasi, posisi sudut mencapai
+sekitar 306,5625 rad.
+
+\subsection{Analisis Variasi Parameter}
+
+Analisis variasi parameter dilakukan untuk
+mengetahui pengaruh perubahan massa beban
+terhadap karakteristik gerak sistem katrol.
+Dalam analisis ini, massa katrol dan jari-jari
+katrol dipertahankan tetap, sedangkan massa
+beban diubah menjadi 1 kg, 2 kg, dan 3 kg.
+
+\begin{table}[!t]
+\centering
+\caption{Perbandingan Hasil Variasi Massa Beban}
+\label{tab:variasi_massa}
+\footnotesize
+\begin{tabular}{lccc}
+\hline
+\textbf{Parameter} & \textbf{1 kg} &
+\textbf{2 kg} & \textbf{3 kg} \\
+\hline
+Massa katrol (kg) & 4 & 4 & 4 \\
+Percepatan (m/s$^2$) & 3,270 & 4,905 & 5,886 \\
+Percepatan sudut (rad/s$^2$) & 16,350 & 24,525 & 29,430 \\
+Kecepatan akhir (m/s) & 16,350 & 24,525 & 29,430 \\
+Perpindahan akhir (m) & 40,875 & 61,313 & 73,575 \\
+Kecepatan sudut akhir (rad/s) & 81,750 & 122,625 & 147,150 \\
+Posisi sudut akhir (rad) & 204,375 & 306,563 & 367,875 \\
+\hline
+\end{tabular}
+\end{table}
+
+Berdasarkan Tabel \ref{tab:variasi_massa},
+peningkatan massa beban menyebabkan percepatan
+linear dan percepatan sudut sistem meningkat.
+Pada massa beban 1 kg, percepatan linear yang
+diperoleh sebesar 3,270 m/s$^2$. Ketika massa
+beban meningkat menjadi 2 kg, percepatan
+meningkat menjadi 4,905 m/s$^2$. Sementara itu,
+pada massa beban 3 kg, percepatan mencapai
+5,886 m/s$^2$.
+
+Perubahan percepatan tersebut juga memengaruhi
+kecepatan dan perpindahan beban serta kecepatan
+dan posisi sudut katrol. Hasil ini menunjukkan
+bahwa massa beban memiliki pengaruh terhadap
+karakteristik gerak translasi dan rotasi pada
+sistem katrol bermassa.
+
+\subsection{Perbandingan Hasil Teori dan Simulasi}
+
+Hasil simulasi MATLAB Simulink dibandingkan
+dengan perhitungan teoritis untuk mengetahui
+kesesuaian model matematis yang telah disusun.
+Perbandingan dilakukan pada kondisi utama
+dengan massa beban 2 kg dan massa katrol 4 kg.
+
+\begin{table}[!t]
+\centering
+\caption{Perbandingan Hasil Teori dan Simulasi}
+\label{tab:perbandingan}
+\footnotesize
+\begin{tabular}{lcc}
+\hline
+\textbf{Parameter} & \textbf{Teori} &
+\textbf{Simulink} \\
+\hline
+Percepatan (m/s$^2$) & 4,905 & 4,905 \\
+Percepatan sudut (rad/s$^2$) & 24,525 & 24,525 \\
+Kecepatan akhir (m/s) & 24,525 & $\approx$24,525 \\
+Perpindahan akhir (m) & 61,313 & $\approx$61,313 \\
+Kecepatan sudut akhir (rad/s) & 122,625 & $\approx$122,625 \\
+Posisi sudut akhir (rad) & 306,563 & $\approx$306,563 \\
+\hline
+\end{tabular}
+\end{table}
+
+Berdasarkan Tabel \ref{tab:perbandingan},
+hasil simulasi menunjukkan kesesuaian dengan
+perhitungan teoritis. Hal ini terlihat dari
+nilai kecepatan, perpindahan, dan besaran rotasi
+yang mengikuti persamaan gerak dengan percepatan
+konstan. Dengan demikian, model matematis yang
+dibangun dapat merepresentasikan karakteristik
+gerak sistem katrol bermassa berdasarkan asumsi
+ideal yang digunakan.
+
+% ==========================================
+% V. CONCLUSION
+% ==========================================
+\section{KESIMPULAN}
+
+Berdasarkan hasil pemodelan matematis dan simulasi MATLAB Simulink, sistem katrol bermassa dengan beban menggantung menunjukkan hubungan antara gerak translasi dan gerak rotasi. Pada kondisi utama dengan massa beban 2 kg, massa katrol 4 kg, dan jari-jari katrol 0,2 m, diperoleh percepatan linear sebesar 4,905 m/s² dan percepatan sudut sebesar 24,525 rad/s². Hasil simulasi selama 5 detik menunjukkan bahwa kecepatan linear dan kecepatan sudut meningkat secara linear, sedangkan perpindahan linear dan posisi sudut meningkat secara kuadratik.
+
+Variasi massa beban menunjukkan bahwa semakin besar massa beban, semakin besar pula percepatan linear dan percepatan sudut yang dihasilkan. Percepatan meningkat dari 3,270 m/s² pada massa 1 kg menjadi 5,886 m/s² pada massa 3 kg. Selain itu, hasil simulasi MATLAB Simulink menunjukkan kesesuaian dengan perhitungan teoritis. Dengan demikian, model matematis yang dibangun dapat merepresentasikan karakteristik gerak translasi dan rotasi pada sistem katrol bermassa berdasarkan asumsi ideal yang digunakan.
+
+% ==========================================
+% ACKNOWLEDGMENT
+% ==========================================
+
+% ==========================================
+% REFERENCES
+% ==========================================
+\begin{thebibliography}{99}
+
+\bibitem{halliday}
+D. Halliday, R. Resnick, and J. Walker,
+\textit{Fundamentals of Physics}.
+Wiley.
+
+\bibitem{serway}
+R. A. Serway and J. W. Jewett,
+\textit{Physics for Scientists and Engineers}.
+Cengage Learning.
+
+\end{thebibliography}
+
+\end{document}
+w
